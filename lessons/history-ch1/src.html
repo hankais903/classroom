@@ -1,0 +1,292 @@
+<title>考古喵時光機</title>
+<meta name="claude:search" content="七年級歷史第一章「史前文化與臺灣原住民」的動畫課程影片。一隻灰白虎斑貓「考古喵」坐時光機，帶學生從舊石器、新石器到金屬器時代，認識長濱、大坌坑、卑南、圓山、十三行文化，再到南島語族和臺灣原住民族。有字幕、可選語音旁白、中途小測驗和考古徽章，像兒童卡通節目。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
+<style>
+/* VOICE occasion: a kids' cartoon episode for a 7th-grade history lesson
+   IDEA an episode of a TV show: 考古喵 rides a time machine through Taiwan's prehistory, with a player bar
+   PICTURE the 16:9 cartoon stage, drawn live on canvas, captions on its lower edge
+   COLOUR sand ground, dark earth ink, jade green (卑南玉器) as accent, terracotta (陶器) as support
+   TYPE Huninn throughout (rounded, friendly, full Traditional Chinese)
+   LAYOUT laptop: title row, stage full width up to 1100px, controls, chapter strip; phone: same order, chapters wrap */
+:root{color-scheme:light;--bg:#f4e3c1;--ink:#3b2a1e;--ink2:#7a604c;--jade:#2f9e7e;--jade-d:#1f7259;--clay:#d9774b;--cream:#fffaf0;--line:#3b2a1e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Huninn","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1140px;margin:0 auto;padding-block:clamp(14px,3vw,28px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));display:grid;gap:14px}
+.top{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-weight:400;font-size:clamp(26px,4vw,40px);line-height:1.1;letter-spacing:-.01em}
+.sub{color:var(--ink2);font-size:15px}
+.badges{display:flex;align-items:center;gap:8px;background:var(--cream);border:2.5px solid var(--line);border-radius:999px;padding:4px 14px 4px 6px;box-shadow:0 3px 0 rgba(59,42,30,.25);white-space:nowrap}
+.badges b{font-weight:400;font-variant-numeric:tabular-nums}
+.medal{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b8,#f2c14e 55%,#c48a1c);border:2px solid #8a5e12;display:inline-block}
+.stage{position:relative;aspect-ratio:16/9;width:100%;border:3px solid var(--line);border-radius:22px;overflow:hidden;background:#bfe3f2;box-shadow:0 6px 0 rgba(59,42,30,.28)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cap{position:absolute;left:24%;right:2.5%;bottom:3.5%;background:rgba(255,250,240,.95);border:2.5px solid var(--line);border-radius:16px;padding:.5em .9em;font-size:clamp(13px,2.1vw,22px);line-height:1.45;min-height:2.2em;box-shadow:0 3px 0 rgba(59,42,30,.25)}
+.cap b{font-weight:400;color:var(--jade-d);background:#dff3ea;border-radius:6px;padding:0 .2em}
+.cap:empty{display:none}
+.big{position:absolute;inset:0;display:grid;place-items:center;background:rgba(59,42,30,.18)}
+.big button{font:inherit;font-size:clamp(18px,3vw,28px);border:3px solid var(--line);background:#ffd36e;color:var(--ink);border-radius:999px;padding:.5em 1.4em;box-shadow:0 6px 0 var(--line);cursor:pointer}
+.big button:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
+.quiz{position:absolute;inset:6% 8% auto 8%;background:var(--cream);border:3px solid var(--line);border-radius:20px;padding:clamp(10px,2vw,22px);display:grid;gap:clamp(6px,1.2vw,12px);box-shadow:0 6px 0 rgba(59,42,30,.3);font-size:clamp(13px,1.9vw,20px)}
+.quiz h2{margin:0;font-weight:400;font-size:1.25em}
+.quiz .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.quiz .opt{font:inherit;border:2.5px solid var(--line);background:#fff;border-radius:14px;padding:.55em .4em;cursor:pointer;box-shadow:0 4px 0 rgba(59,42,30,.3);color:var(--ink)}
+.quiz .opt:hover{background:#fff6dc}
+.quiz .opt.right{background:#d8f2e6;border-color:var(--jade-d)}
+.quiz .opt.wrong{background:#ffe1d6;border-color:var(--clay)}
+.quiz .why{margin:0;color:var(--ink)}
+.quiz .go{justify-self:end;font:inherit;border:2.5px solid var(--line);background:var(--jade);color:#fff;border-radius:999px;padding:.35em 1.2em;cursor:pointer;box-shadow:0 4px 0 var(--line)}
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{font:inherit;font-size:15px;border:2.5px solid var(--line);background:var(--cream);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;box-shadow:0 3px 0 rgba(59,42,30,.3);min-height:40px}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(59,42,30,.3)}
+.btn.on{background:#ffd36e}
+.btn:focus-visible,.opt:focus-visible,.chap:focus-visible{outline:3px solid var(--jade);outline-offset:2px}
+.prog{flex:1 1 200px;height:12px;background:var(--cream);border:2px solid var(--line);border-radius:999px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--jade);transition:width .3s}
+.chaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5em,1fr));gap:8px;padding:0;margin:0;list-style:none}
+.chap{width:100%;text-align:left;font:inherit;font-size:14px;line-height:1.35;border:2px solid var(--line);background:var(--cream);color:var(--ink);border-radius:12px;padding:7px 10px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.chap .n{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;background:#fff}
+.chap.done .n{background:#f2c14e}
+.chap.now{background:#ffe9a8}
+.note{color:var(--ink2);font-size:13px;margin:0}
+@media(max-width:600px){.cap{left:3%;right:3%;bottom:3%}.quiz{inset:4% 3% auto 3%}.quiz .opts{grid-template-columns:1fr}}
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <div><h1>考古喵時光機</h1><div class="sub">第一集・史前文化與臺灣原住民（翰林版七上歷史第 1 章）</div></div>
+    <div class="badges" aria-live="polite"><span class="medal"></span>考古徽章 <b id="bc">0 / 8</b></div>
+  </div>
+  <div class="stage" id="stage">
+    <canvas id="cv" aria-label="動畫畫面"></canvas>
+    <div class="cap" id="cap" aria-live="polite"></div>
+    <div class="big" id="big"><button id="start">▶ 開始播放</button></div>
+    <div class="quiz" id="quiz" hidden></div>
+  </div>
+  <div class="bar">
+    <button class="btn" id="play" aria-label="播放或暫停">⏸ 暫停</button>
+    <button class="btn" id="prev">⏮ 上一段</button>
+    <button class="btn" id="next">下一段 ⏭</button>
+    <div class="prog" aria-hidden="true"><i id="pg"></i></div>
+    <button class="btn" id="voice" hidden>🔈 語音旁白</button>
+  </div>
+  <ol class="chaps" id="chaps"></ol>
+  <p class="note">遺址位置是示意圖。長濱、大坌坑、卑南、圓山、十三行等內容依國中歷史課本整理；各版本用詞可能略有不同，以課本為準。</p>
+</div>
+
+<script>
+{
+const CAT = /*CATS*/{};
+const IMG = {};
+const W = 1280, H = 720;
+const cv = document.getElementById("cv"), g = cv.getContext("2d");
+const $ = id => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const INK = "#3b2a1e", JADE = "#2f9e7e", CLAY = "#d9774b", SAND = "#f4e3c1", CREAM = "#fffaf0";
+
+/* ---------- drawing helpers ---------- */
+function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+function fillStroke(fill, lw = 4) { if (fill) { g.fillStyle = fill; g.fill(); } g.lineWidth = lw; g.strokeStyle = INK; g.stroke(); }
+function text(s, x, y, size = 30, color = INK, align = "center", bold = false) { g.font = `${size}px Huninn, sans-serif`; g.textAlign = align; g.textBaseline = "middle"; g.fillStyle = color; g.fillText(s, x, y); }
+function pill(s, x, y, size = 26, bg = CREAM, fg = INK) { g.font = `${size}px Huninn, sans-serif`; const w = g.measureText(s).width + size * 1.2, h = size * 1.7; rr(x - w / 2, y - h / 2, w, h, h / 2); fillStroke(bg, 3.5); text(s, x, y + 1, size, fg); }
+const ease = t => t < 0 ? 0 : t > 1 ? 1 : 1 - Math.pow(1 - t, 3);
+const pop = (t, d = .45) => { if (t <= 0) return 0; if (t >= d) return 1; const k = t / d; return ease(k) * (1 + .2 * Math.sin(k * Math.PI)); };
+function sky(top, bot) { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, top); gr.addColorStop(1, bot); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+function sun(x, y, r, t) { g.save(); g.translate(x, y); g.rotate(reduce ? 0 : t * .2); g.fillStyle = "#ffe08a"; for (let i = 0; i < 12; i++) { g.rotate(Math.PI / 6); g.beginPath(); g.moveTo(r * 1.15, -6); g.lineTo(r * 1.5, 0); g.lineTo(r * 1.15, 6); g.fill(); } g.restore(); g.beginPath(); g.arc(x, y, r, 0, 7); fillStroke("#ffd04d"); }
+function cloud(x, y, s) { g.beginPath(); g.ellipse(x, y, 60 * s, 26 * s, 0, 0, 7); g.ellipse(x - 40 * s, y + 6 * s, 34 * s, 20 * s, 0, 0, 7); g.ellipse(x + 42 * s, y + 6 * s, 38 * s, 20 * s, 0, 0, 7); g.ellipse(x + 6 * s, y - 16 * s, 34 * s, 22 * s, 0, 0, 7); g.fillStyle = "rgba(255,255,255,.92)"; g.fill(); }
+function ground(y, c1 = "#9fd07a", c2 = "#7cb85a") { g.fillStyle = c1; g.fillRect(0, y, W, H - y); g.fillStyle = c2; g.fillRect(0, y, W, 10); }
+function sea(y, t) { g.fillStyle = "#5fb6d8"; g.fillRect(0, y, W, H - y); g.strokeStyle = "rgba(255,255,255,.7)"; g.lineWidth = 4; for (let r = 0; r < 4; r++) { g.beginPath(); for (let x = -40; x < W + 40; x += 20) { const yy = y + 24 + r * 34 + Math.sin(x * .03 + t * 2 + r) * 5; x === -40 ? g.moveTo(x, yy) : g.lineTo(x, yy); } g.stroke(); } }
+function stoneChip(x, y, s, rot, col = "#9b9284") { g.save(); g.translate(x, y); g.rotate(rot); g.beginPath(); g.moveTo(-14 * s, -6 * s); g.lineTo(4 * s, -16 * s); g.lineTo(16 * s, -2 * s); g.lineTo(8 * s, 12 * s); g.lineTo(-10 * s, 10 * s); g.closePath(); fillStroke(col, 3); g.restore(); }
+function choppedStone(x, y, s) { g.save(); g.translate(x, y); g.scale(s, s); g.beginPath(); g.moveTo(-60, 30); g.lineTo(-50, -20); g.lineTo(-20, -48); g.lineTo(20, -40); g.lineTo(52, -10); g.lineTo(60, 30); g.closePath(); fillStroke("#a59a88", 5); g.strokeStyle = "rgba(59,42,30,.5)"; g.lineWidth = 3; [[-30, -30, -10, 10], [10, -36, 0, 0], [30, -16, 24, 20]].forEach(l => { g.beginPath(); g.moveTo(l[0], l[1]); g.lineTo(l[2], l[3]); g.stroke(); }); g.restore(); }
+function polishedAxe(x, y, s, shine) { g.save(); g.translate(x, y); g.scale(s, s); g.beginPath(); g.moveTo(-26, -60); g.quadraticCurveTo(0, -70, 26, -60); g.lineTo(34, 40); g.quadraticCurveTo(0, 62, -34, 40); g.closePath(); const gr = g.createLinearGradient(-30, 0, 30, 0); gr.addColorStop(0, "#5f8f7c"); gr.addColorStop(.5, "#9fd2bd"); gr.addColorStop(1, "#4f7d6b"); fillStroke(gr, 5); if (shine) { g.globalAlpha = shine; g.fillStyle = "#fff"; g.beginPath(); g.ellipse(-8, -20, 6, 26, -.1, 0, 7); g.fill(); g.globalAlpha = 1; } g.restore(); }
+function pot(x, y, s, ropeK = 1) { g.save(); g.translate(x, y); g.scale(s, s); g.beginPath(); g.moveTo(-40, -70); g.lineTo(40, -70); g.quadraticCurveTo(70, -20, 50, 40); g.quadraticCurveTo(0, 70, -50, 40); g.quadraticCurveTo(-70, -20, -40, -70); g.closePath(); fillStroke("#d38957", 5); g.save(); g.clip(); g.strokeStyle = "rgba(90,45,20,.55)"; g.lineWidth = 3; const n = Math.floor(14 * ropeK); for (let i = 0; i < n; i++) { const xx = -70 + i * 10; g.beginPath(); g.moveTo(xx, -40); g.lineTo(xx + 26, 60); g.stroke(); } g.restore(); g.beginPath(); g.ellipse(0, -70, 40, 9, 0, 0, 7); fillStroke("#b5683d", 4); g.restore(); }
+function hut(x, y, s) { g.save(); g.translate(x, y); g.scale(s, s); rr(-50, -40, 100, 60, 4); fillStroke("#c99a62", 4); g.beginPath(); g.moveTo(-66, -36); g.lineTo(0, -96); g.lineTo(66, -36); g.closePath(); fillStroke("#e1b96b", 4); rr(-14, -14, 28, 34, 4); fillStroke("#6d4b33", 3); g.restore(); }
+function millet(x, y, h, t) { g.save(); g.translate(x, y); g.rotate(Math.sin(t * 2 + x) * .05); g.strokeStyle = "#6c9a3c"; g.lineWidth = 4; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -h); g.stroke(); g.fillStyle = "#e7b84a"; g.strokeStyle = INK; g.lineWidth = 2.5; g.beginPath(); g.ellipse(6, -h, 9, 22, .4, 0, 7); g.fill(); g.stroke(); g.restore(); }
+function shell(x, y, s, rot, col) { g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s); g.beginPath(); g.moveTo(0, 14); g.quadraticCurveTo(-22, 4, -16, -12); g.quadraticCurveTo(0, -22, 16, -12); g.quadraticCurveTo(22, 4, 0, 14); fillStroke(col, 2.5); g.strokeStyle = "rgba(59,42,30,.5)"; g.lineWidth = 1.5; for (let i = -2; i <= 2; i++) { g.beginPath(); g.moveTo(0, 12); g.lineTo(i * 7, -14); g.stroke(); } g.restore(); }
+function fish(x, y, s, flip) { g.save(); g.translate(x, y); g.scale(flip ? -s : s, s); g.beginPath(); g.ellipse(0, 0, 30, 14, 0, 0, 7); fillStroke("#7fb8e0", 3); g.beginPath(); g.moveTo(26, 0); g.lineTo(44, -12); g.lineTo(44, 12); g.closePath(); fillStroke("#7fb8e0", 3); g.beginPath(); g.arc(-16, -3, 3, 0, 7); g.fillStyle = INK; g.fill(); g.restore(); }
+function fire(x, y, s, t) { g.save(); g.translate(x, y); g.scale(s, s); for (let k = 0; k < 3; k++) { const f = 1 + Math.sin(t * 9 + k) * .12; g.beginPath(); g.moveTo(-26 + k * 4, 0); g.quadraticCurveTo(-30, -40 * f, 0, -80 * f + k * 18); g.quadraticCurveTo(30, -40 * f, 26 - k * 4, 0); g.closePath(); g.fillStyle = ["#ff8a3d", "#ffb03d", "#ffe26a"][k]; g.fill(); } g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); g.moveTo(-34, 6); g.lineTo(34, -4); g.moveTo(-34, -4); g.lineTo(34, 6); g.stroke(); g.restore(); }
+function coin(x, y, r, rot) { g.save(); g.translate(x, y); g.scale(Math.abs(Math.cos(rot)) * .8 + .2, 1); g.beginPath(); g.arc(0, 0, r, 0, 7); fillStroke("#e2b13c", 3); rr(-r * .3, -r * .3, r * .6, r * .6, 2); fillStroke("#a77b1f", 2.5); g.restore(); }
+function canoe(x, y, s, flip) { g.save(); g.translate(x, y); g.scale(flip ? -s : s, s); g.beginPath(); g.moveTo(-60, 0); g.quadraticCurveTo(0, 26, 60, 0); g.lineTo(52, -8); g.lineTo(-52, -8); g.closePath(); fillStroke("#c47a45", 3.5); g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); g.moveTo(0, -8); g.lineTo(0, -62); g.stroke(); g.beginPath(); g.moveTo(2, -60); g.lineTo(40, -14); g.lineTo(2, -14); g.closePath(); fillStroke("#fff3d6", 3); g.restore(); }
+
+/* Taiwan outline (lat, lon) — schematic */
+const TW = [[25.30,121.53],[25.15,121.75],[25.01,122.0],[24.85,121.83],[24.6,121.87],[24.25,121.73],[23.98,121.62],[23.6,121.52],[23.1,121.38],[22.75,121.15],[22.35,120.9],[21.9,120.85],[21.93,120.72],[22.37,120.59],[22.6,120.28],[23.0,120.15],[23.2,120.08],[23.38,120.15],[23.58,120.15],[24.0,120.4],[24.35,120.6],[24.45,120.65],[24.8,120.92],[24.98,121.02],[25.05,121.1],[25.15,121.3],[25.18,121.42]];
+const SITES = { 長濱: [23.32, 121.45], 大坌坑: [25.14, 121.40], 卑南: [22.79, 121.12], 圓山: [25.08, 121.53], 十三行: [25.16, 121.39] };
+function taiwan(cx, cy, hgt, pins = [], t = 0, tint = "#9fd07a") {
+  const s = hgt / (25.35 - 21.85), P = ([la, lo]) => [cx + (lo - 121.0) * s * .92, cy + (23.6 - la) * s];
+  g.beginPath(); TW.forEach((p, i) => { const [x, y] = P(p); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); fillStroke(tint, 4);
+  g.strokeStyle = "rgba(90,130,60,.6)"; g.lineWidth = 3; g.beginPath(); const a = P([24.9, 121.5]), b = P([22.4, 120.85]); g.moveTo(a[0], a[1]); g.quadraticCurveTo(cx + 10, cy, b[0], b[1]); g.stroke();
+  pins.forEach(([name, at, side]) => { const [x, y] = P(SITES[name]), k = pop(t - at); if (k <= 0) return; g.save(); g.translate(x, y); g.scale(k, k); g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(-14, -18, -14, -36, 0, -36); g.bezierCurveTo(14, -36, 14, -18, 0, 0); fillStroke(CLAY, 3); g.beginPath(); g.arc(0, -25, 5, 0, 7); g.fillStyle = "#fff"; g.fill(); g.restore(); if (k > .8 && side !== 0) pill(name, x + (side || 1) * (g.measureText(name).width / 2 + 40), y - 24, 22); });
+}
+
+/* time-machine era dial, top left */
+function dial(label, t) { const k = ease(t * 2); g.save(); g.globalAlpha = k; rr(24, 22, 300, 64, 32); fillStroke("#2e3f57", 4); g.beginPath(); g.arc(58, 54, 20, 0, 7); fillStroke("#ffd36e", 3); g.save(); g.translate(58, 54); g.rotate(reduce ? 0 : t * 6); g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -14); g.stroke(); g.restore(); text(label, 190, 55, 26, "#fff"); g.restore(); }
+
+/* time tunnel wipe at the start of era scenes */
+function tunnel(t) { if (t > .9 || reduce) return; const a = 1 - t / .9; g.save(); g.globalAlpha = a; g.fillStyle = "#2e3f57"; g.fillRect(0, 0, W, H); for (let i = 0; i < 9; i++) { const r = ((i * 90 + t * 900) % 810); g.beginPath(); g.ellipse(W / 2, H / 2, r * 1.4, r * .8, 0, 0, 7); g.strokeStyle = i % 2 ? "#ffd36e" : "#7fd1c0"; g.lineWidth = 10; g.stroke(); } g.restore(); }
+
+/* ---------- the episode ---------- */
+// each scene: title, lines [text, catPose], optional quiz, draw(t, li, lt) — t scene time, li line index, lt time since that line began
+const SC = [
+ { title: "時光機出發", lines: [
+   ["嗨！我是考古喵，最喜歡從土裡挖出古時候的寶物！", "wave"],
+   ["今天我們要坐上時光機，回到好幾千年、甚至好幾萬年前的臺灣。", "happy"],
+   ["準備好了嗎？每過一關就能拿到一枚考古徽章，一共有八枚喔！", "jump"]],
+   draw(t, li) { sky("#8fd3f0", "#d8f1fb"); sun(1090, 120, 54, t); cloud(300 + Math.sin(t * .3) * 20, 120, 1); cloud(760, 190, .8); ground(560);
+     const bob = reduce ? 0 : Math.sin(t * 2) * 8; g.save(); g.translate(820, 270 + bob); rr(-150, -110, 300, 210, 90); fillStroke("#7fd1c0", 6); g.beginPath(); g.ellipse(0, -10, 110, 70, 0, 0, 7); fillStroke("#d8f6ff", 5); for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(-80 + i * 80, 108, 22, 0, 7); fillStroke("#2e3f57", 4); } g.beginPath(); g.moveTo(0, -110); g.lineTo(0, -160); g.stroke(); g.beginPath(); g.arc(0, -168, 12, 0, 7); fillStroke(li >= 2 && Math.sin(t * 10) > 0 ? "#ff6b6b" : "#ffd36e", 4); g.restore();
+     rr(470, 470, 700, 120, 30); fillStroke(CREAM, 4); text("考古喵時光機", 820, 512, 48, INK); text("第一集・史前文化與臺灣原住民", 820, 560, 24, "#7a604c"); } },
+ { title: "什麼是史前時代", lines: [
+   ["先問你一個問題：很久很久以前，人類還沒有發明文字。", "surprised"],
+   ["沒有文字記錄的時代，叫做「史前時代」；有了文字記錄以後，才進入「歷史時代」。", "front"],
+   ["沒有文字，我們怎麼知道古人怎麼生活？答案就藏在土裡！", "happy"]],
+   draw(t, li, lt) { sky("#fbe7c2", "#f6d8a6"); const y = 330, x0 = 140, x1 = 1180, xm = 760, k = ease(t / 1.5);
+     rr(x0, y - 26, (x1 - x0) * k, 52, 26); fillStroke("#fff", 4); g.save(); rr(x0, y - 26, (xm - x0) * k, 52, 26); g.clip(); g.fillStyle = "#e9c48c"; g.fillRect(x0, y - 30, xm - x0, 60); g.restore();
+     if (li >= 1) { const a = ease(lt * 1.5); g.globalAlpha = li > 1 ? 1 : a; text("史前時代", (x0 + xm) / 2, y - 76, 40); text("沒有文字記錄", (x0 + xm) / 2, y + 66, 26, "#7a604c"); text("歷史時代", (xm + x1) / 2, y - 76, 40); text("有文字記錄", (xm + x1) / 2, y + 66, 26, "#7a604c"); choppedStone(330, y + 170, .8); g.save(); g.translate(970, y + 170); rr(-70, -46, 140, 92, 10); fillStroke("#fff3d6", 4); for (let i = 0; i < 4; i++) { g.fillStyle = INK; g.fillRect(-48, -26 + i * 16, 96 - (i % 2) * 20, 5); } g.restore(); g.globalAlpha = 1;
+       g.save(); g.translate(xm, y); g.beginPath(); g.moveTo(0, -60); g.lineTo(0, 60); g.setLineDash([10, 8]); g.lineWidth = 4; g.strokeStyle = CLAY; g.stroke(); g.restore(); pill("發明文字", xm, y - 130, 26, "#ffd36e"); }
+     if (li === 0) { text("？", 640, 200 + Math.sin(t * 3) * 10, 120, CLAY); } } },
+ { title: "考古學家的祕密", lines: [
+   ["考古學家會到古人生活過的地方挖掘，這種地方叫做「遺址」。", "walk"],
+   ["挖到的石器、陶片、貝殼和骨頭，都是古人留下的「遺物」。", "happy"],
+   ["土是一層一層堆上去的，通常越深的地層，年代越古老。", "front"],
+   ["依照古人用的工具，臺灣的史前時代分成三個時期。出發吧！", "jump"]],
+   draw(t, li, lt) { sky("#a8dcf0", "#e3f4fb"); cloud(220, 100, .8); const top = 250, layers = ["#c89b6a", "#b4855a", "#9c704b", "#83603f"];
+     layers.forEach((c, i) => { g.fillStyle = c; g.fillRect(0, top + i * 110, W, 110); }); g.fillStyle = "#8cc66c"; g.fillRect(0, top - 14, W, 18);
+     const dig = ease(t / 3); g.fillStyle = "rgba(59,42,30,.35)"; g.beginPath(); g.moveTo(560, top); g.lineTo(980, top); g.lineTo(940, top + 60 + dig * 360); g.lineTo(600, top + 60 + dig * 360); g.closePath(); g.fill();
+     g.save(); g.translate(990, top - 40 + (reduce ? 0 : Math.abs(Math.sin(t * 4)) * -20)); g.rotate(-.5); g.fillStyle = "#8b5a2b"; g.fillRect(-6, -120, 12, 120); rr(-26, 0, 52, 46, 8); fillStroke("#b8c2cc", 4); g.restore();
+     const items = [[650, top + 80, "石器", 0, () => choppedStone(0, 0, .45)], [880, top + 170, "陶片", .6, () => { g.beginPath(); g.moveTo(-30, -20); g.lineTo(34, -26); g.lineTo(26, 20); g.lineTo(-24, 24); g.closePath(); fillStroke("#d38957", 3.5); }], [700, top + 280, "貝殼", 1.2, () => { shell(-14, 0, 1.2, .3, "#f6e3d2"); shell(16, 6, 1.1, -.4, "#f1d0b8"); }], [860, top + 360, "骨頭", 1.8, () => { rr(-34, -7, 68, 14, 7); fillStroke("#f3ead8", 3); [[-34, 0], [34, 0]].forEach(([a]) => { g.beginPath(); g.arc(a, -7, 8, 0, 7); g.arc(a, 7, 8, 0, 7); fillStroke("#f3ead8", 3); }); }]];
+     if (li >= 1) items.forEach(([x, y, n, d, f]) => { const k = pop((li > 1 ? 9 : lt) - d); if (k <= 0) return; g.save(); g.translate(x, y); g.scale(k, k); f(); g.restore(); pill(n, x, y - 52, 20); });
+     if (li >= 2) { const a = li > 2 ? 1 : ease(lt); g.globalAlpha = a; g.strokeStyle = "#fff"; g.lineWidth = 6; g.beginPath(); g.moveTo(1130, top + 30); g.lineTo(1130, top + 300); g.stroke(); g.beginPath(); g.moveTo(1110, top + 280); g.lineTo(1130, top + 310); g.lineTo(1150, top + 280); g.stroke(); text("越深", 1200, top + 60, 26, "#fff"); text("越古老", 1200, top + 290, 26, "#fff"); g.globalAlpha = 1; }
+     pill("遺址", 470, top + 40, 28, "#ffd36e");
+     if (li >= 3) { const a = ease(lt); g.globalAlpha = a; ["舊石器時代", "新石器時代", "金屬器時代"].forEach((s, i) => pill(s, 360 + i * 280, 150, 26, [CREAM, "#dff3ea", "#ffe1d6"][i])); g.globalAlpha = 1; } } },
+ { title: "舊石器時代・長濱文化", era: "距今數萬年前", badge: true, lines: [
+   ["第一站：舊石器時代！我們來到臺東長濱的八仙洞。", "surprised"],
+   ["這裡發現了「長濱文化」，是臺灣目前已知最早的史前文化。", "happy"],
+   ["他們拿石頭互相敲打，做出邊緣銳利的「打製石器」。", "front"],
+   ["那時還不會種田，靠採集、打獵和捕魚過生活，有些人就住在海邊的洞穴裡。", "walk"],
+   ["冷知識：冰河時期海水變少，臺灣海峽有時會露出陸地，動物和人可能就這樣走到臺灣！", "jump"]],
+   quiz: { q: "長濱文化的人用的是哪一種石器？", o: ["打製石器", "磨製石器", "鐵器"], a: 0, why: "舊石器時代用敲打做成的「打製石器」；把石頭磨平的「磨製石器」要到新石器時代才出現。" },
+   draw(t, li, lt) { sky("#ffcf9a", "#ffe9c9"); sun(1100, 150, 50, t); sea(470, t);
+     g.beginPath(); g.moveTo(560, 470); g.lineTo(620, 210); g.lineTo(760, 130); g.lineTo(980, 150); g.lineTo(1120, 260); g.lineTo(1180, 470); g.closePath(); fillStroke("#b7a38a", 5); g.beginPath(); g.ellipse(860, 360, 90, 90, 0, Math.PI, 0); g.lineTo(950, 470); g.lineTo(770, 470); g.closePath(); fillStroke("#3e3127", 5); g.fillStyle = "#e8d3b0"; g.fillRect(0, 470, 560, 30);
+     fire(860, 455, .55, t); if (li < 4) pill("八仙洞", 860, 100, 26, "#ffd36e");
+     taiwan(170, 300, 260, [["長濱", .2, 1]], li >= 0 ? t : 0);
+     if (li >= 2) { const lt2 = li > 2 ? 3 : lt, hit = reduce ? 1 : (lt2 * 1.6) % 1; g.save(); g.translate(400, 420); choppedStone(0, 0, .7); g.save(); g.translate(0, -60 - Math.max(0, .5 - hit) * 120); g.beginPath(); g.ellipse(0, 0, 34, 24, 0, 0, 7); fillStroke("#8f857a", 4); g.restore(); if (hit < .4) for (let i = 0; i < 6; i++) stoneChip(Math.cos(i) * hit * 260, -40 - Math.sin(i * 2) * hit * 150, .5, i, "#c2b6a3"); g.restore(); pill("打製石器", 400, 500, 24); }
+     if (li >= 3) { fish(680, 560 + Math.sin(t * 3) * 10, 1, false); fish(980, 600 + Math.sin(t * 3 + 1) * 10, .8, true); g.beginPath(); g.arc(1180, 520, 22, 0, 7); fillStroke("#e05a5a", 3); g.beginPath(); g.arc(1215, 540, 18, 0, 7); fillStroke("#f2a43a", 3); }
+     if (li >= 4) { const a = ease(lt); g.globalAlpha = a; rr(520, 70, 560, 190, 20); fillStroke(CREAM, 4); text("冰河時期", 800, 105, 30, CLAY); g.fillStyle = "#5fb6d8"; g.fillRect(560, 140, 480, 90); g.fillStyle = "#c9b38f"; g.fillRect(560, 140, 150, 90); g.fillRect(890, 140, 150, 90); g.fillStyle = "#e8d3b0"; g.fillRect(710, 160, 180, 50); text("亞洲大陸", 635, 185, 22); text("臺灣", 965, 185, 22); text("海峽變陸地", 800, 185, 22, CLAY); g.globalAlpha = 1; } } },
+ { title: "新石器時代・大坌坑文化", era: "距今數千年前", badge: true, lines: [
+   ["時光機繼續往前開，來到新石器時代！", "surprised"],
+   ["這時候的人會把石頭磨得又平又亮，叫做「磨製石器」。", "front"],
+   ["新北八里的「大坌坑文化」，會做表面有繩子壓痕的「粗繩紋陶」。", "happy"],
+   ["最大的改變是：人們開始種植作物、飼養動物，蓋房子定居下來，形成聚落。", "walk"]],
+   draw(t, li, lt) { sky("#bfe6c9", "#eef8e8"); cloud(520, 110, .9); ground(520, "#a7d47e", "#86bb5e"); taiwan(170, 300, 260, [["大坌坑", .2, 1]], t);
+     if (li >= 1) { const lt1 = li > 1 ? 5 : lt, sh = Math.min(1, lt1 / 2.5), sw = reduce ? 0 : Math.sin(lt1 * 8) * 40 * (1 - sh); rr(400, 420, 240, 50, 12); fillStroke("#9a8f80", 4); polishedAxe(520 + sw, 360, .9, sh); if (sh < 1) for (let i = 0; i < 5; i++) { g.fillStyle = "#e6dccb"; g.beginPath(); g.arc(470 + ((t * 120 + i * 40) % 120), 418 - ((t * 60 + i * 13) % 30), 4, 0, 7); g.fill(); } pill("磨製石器", 520, 510, 24); }
+     if (li >= 2) { const lt2 = li > 2 ? 6 : lt; pot(800, 420, .95, Math.min(1, lt2 / 2.5)); if (lt2 < 2.5 && !reduce) { g.save(); g.translate(850 + Math.sin(lt2 * 6) * 20, 380 + (lt2 % 1) * 60); g.rotate(.9); g.strokeStyle = "#c79a5a"; g.lineWidth = 9; g.beginPath(); g.moveTo(-50, 0); g.lineTo(50, 0); g.stroke(); g.restore(); } pill("粗繩紋陶", 800, 510, 24); }
+     if (li >= 3) { const k = ease(lt / 2); for (let i = 0; i < 8; i++) millet(980 + i * 32, 640, 50 + 50 * k, t); hut(1110, 470, .9 * ease(lt * 1.5)); hut(1210, 500, .7 * ease(lt * 1.5 - .3)); g.save(); g.translate(1000, 560); g.beginPath(); g.ellipse(0, 0, 34, 22, 0, 0, 7); fillStroke("#f0d9c0", 3); g.beginPath(); g.arc(-34, -10, 14, 0, 7); fillStroke("#f0d9c0", 3); g.restore(); pill("農耕・定居", 1110, 360, 24, "#dff3ea"); } } },
+ { title: "卑南文化與圓山文化", era: "新石器時代", badge: true, lines: [
+   ["新石器時代還有兩個超有名的遺址。", "front"],
+   ["臺東的「卑南文化」挖出大量的石板棺，還有精美的玉器，像國寶「人獸形玉玦」。", "surprised"],
+   ["臺北的「圓山文化」留下很多「貝塚」，就是古人吃完貝類，把殼丟在一起堆成的小山。", "happy"],
+   ["沒錯，貝塚就是古代的垃圾堆，卻成了今天考古的寶庫！", "jump"]],
+   quiz: { q: "古人把吃剩的貝殼堆成小山，考古學家叫它什麼？", o: ["石板棺", "貝塚", "玉玦"], a: 1, why: "吃剩的貝殼堆積成的小山叫「貝塚」，圓山文化最有名。石板棺和玉玦是卑南文化的代表。" },
+   draw(t, li, lt) { g.fillStyle = "#f7e5c4"; g.fillRect(0, 0, W, H); g.fillStyle = "#e3f2e8"; g.fillRect(W / 2, 0, W / 2, H); g.strokeStyle = INK; g.lineWidth = 4; g.beginPath(); g.moveTo(W / 2, 0); g.lineTo(W / 2, H); g.stroke();
+     text("臺東・卑南", W / 4 + 60, 125, 36); text("臺北・圓山", W * .75, 125, 36);
+     taiwan(570, 330, 150, [["卑南", .1, 0]], t); taiwan(1190, 330, 150, [["圓山", .1, -1]], t);
+     if (li >= 1) { const lt1 = li > 1 ? 4 : lt; g.save(); g.translate(330, 300); rr(-170, -60, 340, 120, 8); fillStroke("#8f8679", 5); const open = ease(lt1 / 1.5); g.save(); g.translate(0, -60 - open * 70); g.rotate(-open * .15); rr(-180, -18, 360, 36, 8); fillStroke("#a59c8f", 5); g.restore(); g.restore(); pill("石板棺", 330, 410, 24);
+       const k = pop(lt1 - 1.2); if (k > 0) { g.save(); g.translate(330, 530); g.scale(k, k); if (!reduce) { g.globalAlpha = .4 + .3 * Math.sin(t * 4); g.fillStyle = "#c9f5df"; g.beginPath(); g.arc(0, 0, 78, 0, 7); g.fill(); g.globalAlpha = 1; } g.beginPath(); g.arc(0, 10, 44, Math.PI * .58, Math.PI * 2.42); g.lineWidth = 18; g.strokeStyle = "#5fae8d"; g.stroke(); g.lineWidth = 3; g.strokeStyle = INK; g.beginPath(); g.arc(0, 10, 53, Math.PI * .58, Math.PI * 2.42); g.stroke(); g.beginPath(); g.arc(0, 10, 35, Math.PI * .58, Math.PI * 2.42); g.stroke(); [-18, 18].forEach(x => { rr(x - 9, -62, 18, 34, 6); fillStroke("#6fbf9c", 3); g.beginPath(); g.arc(x, -70, 9, 0, 7); fillStroke("#6fbf9c", 3); }); rr(-30, -78, 60, 14, 6); fillStroke("#5fae8d", 3); g.restore(); pill("人獸形玉玦", 450, 470, 22, "#dff3ea"); } }
+     if (li >= 2) { const lt2 = li > 2 ? 9 : lt, n = Math.min(46, Math.floor(lt2 * 14)); for (let i = 0; i < n; i++) { const row = Math.floor(Math.sqrt(i * 2)), x = 960 + (((i * 37) % 11) - 5) * 22 * (1 - row * .08), y = 520 - row * 26 + ((i * 13) % 7); shell(x, y, .9 + (i % 3) * .15, i, ["#f6e3d2", "#f1d0b8", "#fff4e6"][i % 3]); } pill("貝塚", 960, 590, 26, "#ffd36e"); }
+     if (li >= 3) { const a = ease(lt); g.globalAlpha = a; g.save(); g.translate(930, 230); g.rotate(-.06); rr(-150, -40, 300, 80, 16); fillStroke(CREAM, 4); text("古代垃圾堆 = 考古寶庫", 0, 2, 26, CLAY); g.restore(); g.globalAlpha = 1; } } },
+ { title: "金屬器時代・十三行文化", era: "距今約兩千年前起", badge: true, lines: [
+   ["最後一站：金屬器時代！", "surprised"],
+   ["新北八里的「十三行文化」已經會煉鐵，製作鐵器。", "front"],
+   ["遺址裡還找到外地來的錢幣和器物，表示他們會和外地的人交流、交易。", "happy"]],
+   quiz: { q: "下面哪一個史前文化已經會煉鐵？", o: ["長濱文化", "大坌坑文化", "十三行文化"], a: 2, why: "十三行文化屬於金屬器時代，遺址裡有煉鐵的遺跡。長濱是舊石器時代，大坌坑是新石器時代。" },
+   draw(t, li, lt) { sky("#ffd7b0", "#fff0dc"); sea(500, t); g.fillStyle = "#e8d3b0"; g.fillRect(0, 470, 760, 40); taiwan(170, 290, 260, [["十三行", .2, 1]], t);
+     g.save(); g.translate(560, 400); rr(-90, -100, 180, 170, 30); fillStroke("#9b6b4a", 5); rr(-40, -10, 80, 60, 20); fillStroke("#3e2a1e", 4); g.restore(); if (li >= 1) { fire(560, 450, .5, t); const glow = .5 + .5 * Math.sin(t * 5); g.save(); g.translate(720, 440); rr(-60, -14, 120, 28, 6); fillStroke(`rgb(${200 + 55 * glow},${90 + 60 * glow},60)`, 4); g.restore(); pill("煉鐵", 560, 260, 26, "#ffd36e"); }
+     if (li >= 2) { const lt2 = lt, bx = 1300 - Math.min(1, lt2 / 2.5) * 360; canoe(bx, 540 + Math.sin(t * 2) * 6, 1.1, true); for (let i = 0; i < 6; i++) { const k = Math.max(0, Math.min(1, (lt2 - 2.2 - i * .25) / .8)); if (!k) continue; const x = bx + (820 - bx) * k + (i - 2.5) * 34, y = 520 - Math.sin(k * Math.PI) * 120 + (i % 2) * 20; coin(x, y, 16, t * 3 + i); } pill("外地的錢幣和器物", 1000, 360, 24, "#dff3ea"); } } },
+ { title: "三個時期總整理", lines: [
+   ["我們把三個時期整理一下。", "front"],
+   ["舊石器時代用打製石器，靠採集漁獵；新石器時代有磨製石器和陶器，開始農耕定居；金屬器時代會使用鐵器。", "happy"],
+   ["再看看地圖，這些遺址分布在臺灣各地喔！", "walk"]],
+   draw(t, li, lt) { g.fillStyle = "#fbecd0"; g.fillRect(0, 0, W, H); const cols = [["舊石器時代", "打製石器\n採集・狩獵・捕魚\n長濱文化", "#fff6e6"], ["新石器時代", "磨製石器・陶器\n農耕・定居\n大坌坑・卑南・圓山", "#e6f5ec"], ["金屬器時代", "鐵器\n與外地交易\n十三行文化", "#ffe6dc"]];
+     cols.forEach(([h, b, c], i) => { const k = ease(t * 1.5 - i * .35); if (k <= 0) return; const x = 330 + i * 300; g.save(); g.translate(x, 380 + (1 - k) * 60); g.globalAlpha = k; rr(-135, -230, 270, 380, 22); fillStroke(c, 4); text(h, 0, -190, 30, INK); b.split("\n").forEach((l, j) => text(l, 0, -110 + j * 52, 22, j === 2 ? "#1f7259" : INK)); if (i === 0) choppedStone(0, 90, .55); if (i === 1) polishedAxe(0, 90, .5, .6); if (i === 2) { g.save(); g.translate(0, 90); rr(-50, -14, 100, 28, 6); fillStroke("#d8693e", 4); g.restore(); } g.restore(); if (i < 2) { g.globalAlpha = k; g.fillStyle = CLAY; g.beginPath(); g.moveTo(x + 142, 360); g.lineTo(x + 160, 380); g.lineTo(x + 142, 400); g.fill(); g.globalAlpha = 1; } });
+     taiwan(1120, 360, 380, [["十三行", .6, -1], ["圓山", .8, 1], ["大坌坑", 1.0, -1], ["長濱", 1.2, 1], ["卑南", 1.4, -1]], li >= 2 ? lt : -1); } },
+ { title: "南島語族", badge: true, lines: [
+   ["臺灣的原住民族，屬於「南島語族」。", "front"],
+   ["南島語族是世界上分布最廣的語族之一：北到臺灣、南到紐西蘭、西到馬達加斯加、東到復活節島。", "surprised"],
+   ["他們很會航海，划著船在大海上探索。有學者認為，臺灣可能是南島語族的原鄉之一！", "happy"]],
+   draw(t, li, lt) { g.fillStyle = "#5fb6d8"; g.fillRect(0, 0, W, H); g.strokeStyle = "rgba(255,255,255,.25)"; g.lineWidth = 2; for (let i = 0; i < 12; i++) { g.beginPath(); g.moveTo(0, i * 64); g.lineTo(W, i * 64 + 20); g.stroke(); }
+     const land = [[470, 230, 100, 60, "#e7d6a8"], [560, 400, 200, 50, "#e7d6a8"], [760, 470, 150, 60, "#e7d6a8"], [220, 120, 300, 110, "#d9c89a"]]; land.forEach(([x, y, a, b, c]) => { g.beginPath(); g.ellipse(x, y, a, b, 0, 0, 7); fillStroke(c, 3); }); text("亞洲大陸", 220, 110, 22); text("澳洲", 760, 475, 22);
+     const P = { 臺灣: [560, 170], 菲律賓: [600, 280], 印尼: [540, 400], 馬達加斯加: [80, 330], 紐西蘭: [1000, 520], 夏威夷: [1100, 220], 復活節島: [1215, 420] };
+     g.beginPath(); g.ellipse(560, 170, 12, 22, .2, 0, 7); fillStroke("#9fd07a", 3); g.beginPath(); g.ellipse(80, 330, 16, 34, .3, 0, 7); fillStroke("#e7d6a8", 3); g.beginPath(); g.ellipse(1000, 520, 14, 30, .5, 0, 7); fillStroke("#e7d6a8", 3);
+     const routes = [["臺灣", "菲律賓", "印尼", "馬達加斯加"], ["臺灣", "菲律賓", "印尼", "紐西蘭"], ["臺灣", "菲律賓", "夏威夷"], ["臺灣", "菲律賓", "夏威夷", "復活節島"]];
+     const prog = li >= 1 ? (li > 1 ? 1 : ease(lt / 5)) : 0;
+     routes.forEach(r => { g.save(); g.setLineDash([12, 10]); g.lineDashOffset = -t * 30; g.strokeStyle = "#fff"; g.lineWidth = 5; g.beginPath(); const pts = r.map(n => P[n]); let total = 0; for (let i = 1; i < pts.length; i++) total += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); let left = total * prog, last = pts[0]; g.moveTo(...pts[0]); for (let i = 1; i < pts.length && left > 0; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]), f = Math.min(1, left / d); last = [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f]; g.lineTo(...last); left -= d; } g.stroke(); g.restore(); if (prog > 0 && prog < 1) canoe(last[0], last[1], .45, false); });
+     Object.entries(P).forEach(([n, [x, y]]) => { const show = n === "臺灣" || prog >= 1 || (li >= 1 && ["菲律賓", "印尼"].includes(n) && prog > .3); if (!show) return; const big = ["臺灣", "紐西蘭", "馬達加斯加", "復活節島"].includes(n); pill(n, x, y - 34, big ? 24 : 19, n === "臺灣" ? "#ffd36e" : big ? CREAM : "#e9f6fb"); });
+     if (li >= 1 && prog >= 1) { text("北", 560, 100, 24, "#fff"); text("西", 80, 400, 24, "#fff"); text("南", 1000, 580, 24, "#fff"); text("東", 1215, 480, 24, "#fff"); }
+     if (li >= 2) { const a = ease(lt); g.globalAlpha = a; rr(760, 40, 470, 90, 20); fillStroke(CREAM, 4); text("臺灣可能是原鄉之一", 995, 85, 30, "#1f7259"); g.globalAlpha = 1; } } },
+ { title: "臺灣原住民族", badge: true, lines: [
+   ["目前政府認定的臺灣原住民族共有 16 族。", "front"],
+   ["每一族都有自己的語言、祭典和生活智慧。", "happy"],
+   ["像阿美族的豐年祭、達悟族的拼板舟和飛魚季、布農族的八部合音，還有排灣族的百步蛇和琉璃珠。", "surprised"],
+   ["另外，以前住在西部平原的原住民，稱為「平埔族群」。", "front"]],
+   quiz: { q: "臺灣原住民族屬於哪一個語族？", o: ["漢藏語族", "南島語族", "印歐語族"], a: 1, why: "臺灣原住民族屬於南島語族，和菲律賓、印尼、紐西蘭毛利人等是遠親。" },
+   draw(t, li, lt) { g.fillStyle = "#fff3dc"; g.fillRect(0, 0, W, H); const N = ["阿美", "泰雅", "排灣", "布農", "卑南", "魯凱", "鄒", "賽夏", "雅美(達悟)", "邵", "噶瑪蘭", "太魯閣", "撒奇萊雅", "賽德克", "拉阿魯哇", "卡那卡那富"];
+     if (li <= 1) { N.forEach((n, i) => { const k = pop(t * 3 - i * .25); if (k <= 0) return; const x = 290 + (i % 4) * 230, y = 140 + Math.floor(i / 4) * 105; g.save(); g.translate(x, y); g.scale(k, k); rr(-100, -36, 200, 72, 20); fillStroke(["#ffe1d6", "#dff3ea", "#e6ecff", "#fff1b8"][i % 4], 3.5); text(n + "族", 0, 2, n.length > 4 ? 22 : 26); g.restore(); }); text("16 族", 1180, 600, 44, CLAY); }
+     else { const cards = [["阿美族", "豐年祭", c => { for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2 + (reduce ? 0 : t); g.beginPath(); g.arc(Math.cos(a) * 46, Math.sin(a) * 20, 10, 0, 7); fillStroke(i % 2 ? "#e05a5a" : "#f2c14e", 2.5); } }], ["達悟族", "拼板舟・飛魚季", c => { canoe(0, 10, .8, false); fish(40, -40 + Math.sin(t * 4) * 8, .6, true); }], ["布農族", "八部合音", c => { for (let i = 0; i < 6; i++) { g.beginPath(); g.arc(-50 + i * 20, 20, 9, 0, 7); fillStroke("#c99a62", 2); } for (let i = 0; i < 3; i++) text("♪", -30 + i * 30, -30 - ((t * 30 + i * 20) % 30), 30, "#1f7259"); }], ["排灣族", "百步蛇・琉璃珠", c => { g.lineWidth = 8; g.strokeStyle = "#8a5a2b"; g.beginPath(); for (let x = -60; x <= 30; x += 6) g.lineTo(x, Math.sin(x * .12 + t * 3) * 12 - 10); g.stroke(); for (let i = 0; i < 5; i++) { g.beginPath(); g.arc(-40 + i * 22, 34, 9, 0, 7); fillStroke(["#e05a5a", "#f2c14e", "#3d8bd9", "#2f9e7e", "#ff9f43"][i], 2.5); } }]];
+       const shown = li > 2 ? 4 : Math.min(4, Math.floor(lt / 1.6) + 1); cards.slice(0, shown).forEach(([n, d, f], i) => { const x = 250 + i * 260, y = 330, k = pop(li > 2 ? 9 : lt - i * 1.6); g.save(); g.translate(x, y); g.scale(k, k); rr(-115, -150, 230, 300, 22); fillStroke(CREAM, 4); text(n, 0, -110, 32); g.save(); g.translate(0, 0); f(); g.restore(); text(d, 0, 110, 22, "#1f7259"); g.restore(); });
+       if (li >= 3) { const a = ease(lt); g.globalAlpha = a; rr(250, 520, 780, 80, 20); fillStroke("#dff3ea", 4); text("平埔族群：以前住在西部平原的原住民", 640, 561, 28); g.globalAlpha = 1; } } } },
+ { title: "下一集預告", lines: [
+   ["恭喜你！考古徽章全部到手！", "jump"],
+   ["咦……時光機的雷達怎麼突然響了？", "surprised"],
+   ["海平線上出現了好多沒見過的大帆船……他們是誰？來臺灣想做什麼？", "surprised"],
+   ["下一集：大航海時代！我們不見不散！", "wave"]],
+   draw(t, li, lt) { const night = li >= 1 ? ease(li > 1 ? 1 : lt) : 0; sky(night ? "#2e3f57" : "#8fd3f0", night ? "#5b6f8f" : "#d8f1fb"); sea(470, t);
+     if (li === 0) { for (let i = 0; i < 8; i++) { const k = pop(lt * 2 - i * .2); if (k <= 0) continue; const x = 260 + i * 110, y = 260 + Math.sin(t * 3 + i) * 8; g.save(); g.translate(x, y); g.scale(k, k); g.beginPath(); g.arc(0, 0, 40, 0, 7); const gr = g.createRadialGradient(-12, -12, 4, 0, 0, 40); gr.addColorStop(0, "#fff3b8"); gr.addColorStop(.6, "#f2c14e"); gr.addColorStop(1, "#c48a1c"); fillStroke(gr, 4); g.fillStyle = "#8a5e12"; g.font = "28px Huninn"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("★", 0, 2); g.restore(); } }
+     if (li >= 1) { const flash = Math.sin(t * 12) > 0; g.beginPath(); g.arc(1150, 110, 40, 0, 7); fillStroke(flash ? "#ff6b6b" : "#ffd36e", 4); text("!", 1150, 112, 50, INK); }
+     if (li >= 2) { const k = ease(lt / 3); for (let i = 0; i < 3; i++) { g.save(); g.translate(1350 - k * (420 + i * 180), 470 - i * 10); g.scale(1 - i * .2, 1 - i * .2); g.fillStyle = "#1c2433"; g.beginPath(); g.moveTo(-120, -10); g.lineTo(120, -10); g.lineTo(90, 30); g.lineTo(-90, 30); g.closePath(); g.fill(); [-60, 0, 60].forEach(x => { g.fillRect(x - 3, -170, 6, 160); g.beginPath(); g.moveTo(x - 50, -150); g.quadraticCurveTo(x, -130, x + 50, -150); g.lineTo(x + 46, -40); g.quadraticCurveTo(x, -30, x - 46, -40); g.closePath(); g.fill(); }); g.restore(); } text("？", 700, 230, 110, "#ffd36e"); }
+     if (li >= 3) { const a = ease(lt); g.globalAlpha = a; rr(340, 520, 600, 110, 28); fillStroke("#ffd36e", 5); text("下一集：大航海時代", 640, 576, 46); g.globalAlpha = 1; } } }
+];
+
+/* ---------- player ---------- */
+const S = { sc: 0, li: 0, t0: 0, lt0: 0, playing: false, quiz: false, badges: new Set(), done: new Set(), voice: false, waitSpeech: false };
+let tts = null, lastNow = 0, sceneT = 0, lineT = 0;
+const BADGE_SCENES = SC.map((s, i) => i).filter(i => SC[i].badge || i === 2 || i === 7);
+const lineDur = s => Math.max(3.4, s.replace(/[「」，。：；！？、 ]/g, "").length / 4.2 + 1.1);
+const capEl = $("cap");
+function mark(s) { return s.replace(/「(.+?)」/g, "「<b>$1</b>」"); }
+function setLine() { const sc = SC[S.sc], l = sc.lines[S.li]; capEl.innerHTML = l ? mark(l[0]) : ""; lineT = 0; S.waitSpeech = false; if (l && S.voice && tts && S.playing) { S.waitSpeech = true; tts.speak(l[0], { language: "zh-TW" }).then(() => { if (S.playing && SC[S.sc].lines[S.li] === l) { S.waitSpeech = false; S.speechDone = true; } }).catch(() => { S.waitSpeech = false; S.speechDone = true; }); S.speechDone = false; } updateUI(); }
+function goScene(i, fromStart = true) { S.sc = Math.max(0, Math.min(SC.length - 1, i)); S.li = 0; sceneT = 0; hideQuiz(); setLine(); if (tts) try { tts.stop(); } catch (e) {} if (S.voice && tts && S.playing) setLine(); }
+function award(i) { if (BADGE_SCENES.includes(i) && !S.badges.has(i)) { S.badges.add(i); sfx("badge"); } S.done.add(i); updateUI(); }
+function nextLine() { const sc = SC[S.sc]; if (S.li < sc.lines.length - 1) { S.li++; setLine(); return; } if (sc.quiz && !S.quizDone?.has(S.sc)) return showQuiz(sc.quiz); award(S.sc); if (S.sc < SC.length - 1) goScene(S.sc + 1); else { S.playing = false; updateUI(); } }
+function showQuiz(q) { S.quiz = true; const el = $("quiz"); el.hidden = false; el.innerHTML = `<h2>小測驗：${q.q}</h2><div class="opts">${q.o.map((o, i) => `<button class="opt" data-i="${i}">${"ABC"[i]}. ${o}</button>`).join("")}</div><p class="why" id="why" hidden></p>`; el.querySelectorAll(".opt").forEach(b => b.onclick = () => { const i = +b.dataset.i, ok = i === q.a; if (ok) { el.querySelectorAll(".opt").forEach(x => x.disabled = true); b.classList.add("right"); const w = $("why"); w.hidden = false; w.textContent = "答對了！" + q.why; sfx("ding"); const go = document.createElement("button"); go.className = "go"; go.textContent = "繼續看 ▶"; go.onclick = () => { S.quizDone = S.quizDone || new Set(); S.quizDone.add(S.sc); hideQuiz(); nextLine(); }; el.append(go); go.focus(); } else { b.classList.add("wrong"); b.disabled = true; sfx("buzz"); const w = $("why"); w.hidden = false; w.textContent = "再想想看，再選一次！"; } }); el.querySelector(".opt").focus(); }
+function hideQuiz() { S.quiz = false; $("quiz").hidden = true; }
+const chapsEl = $("chaps");
+chapsEl.innerHTML = SC.map((s, i) => `<li><button class="chap" data-i="${i}"><span class="n">${i + 1}</span>${s.title}</button></li>`).join("");
+chapsEl.querySelectorAll(".chap").forEach(b => b.onclick = () => { start(); goScene(+b.dataset.i); });
+function updateUI() { $("bc").textContent = `${S.badges.size} / ${BADGE_SCENES.length}`; $("play").textContent = S.playing ? "⏸ 暫停" : "▶ 播放"; const total = SC.reduce((a, s) => a + s.lines.length, 0), before = SC.slice(0, S.sc).reduce((a, s) => a + s.lines.length, 0); $("pg").style.width = `${(before + S.li + 1) / total * 100}%`; chapsEl.querySelectorAll(".chap").forEach((b, i) => { b.classList.toggle("now", i === S.sc); b.classList.toggle("done", S.done.has(i)); }); $("voice").classList.toggle("on", S.voice); $("voice").textContent = S.voice ? "🔊 語音旁白：開" : "🔈 語音旁白：關"; }
+function start() { $("big").hidden = true; if (!S.playing) { S.playing = true; setLine(); } updateUI(); }
+$("start").onclick = () => { start(); };
+$("play").onclick = () => { if (!$("big").hidden) return start(); S.playing = !S.playing; if (!S.playing && tts) try { tts.stop(); } catch (e) {} if (S.playing) setLine(); updateUI(); };
+$("prev").onclick = () => { start(); goScene(S.sc - 1); };
+$("next").onclick = () => { start(); if (S.quiz) return; award(S.sc); goScene(S.sc + 1); };
+$("voice").onclick = () => { S.voice = !S.voice; if (!S.voice && tts) try { tts.stop(); } catch (e) {} else if (S.playing) setLine(); updateUI(); };
+addEventListener("keydown", e => { if (e.target.closest && e.target.closest("button")) return; if (e.key === " ") { e.preventDefault(); $("play").click(); } if (e.key === "ArrowRight") $("next").click(); if (e.key === "ArrowLeft") $("prev").click(); });
+
+/* sound: tiny synth blips */
+let AC = null; function sfx(k) { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const t = AC.currentTime, tone = (f, d, at = 0, type = "sine", v = .07) => { const o = AC.createOscillator(), gg = AC.createGain(); o.type = type; o.frequency.value = f; gg.gain.setValueAtTime(v, t + at); gg.gain.exponentialRampToValueAtTime(.0008, t + at + d); o.connect(gg).connect(AC.destination); o.start(t + at); o.stop(t + at + d + .02); }; if (k === "ding") { tone(880, .2); tone(1320, .3, .1); } if (k === "buzz") tone(220, .25, 0, "triangle"); if (k === "badge") [784, 988, 1318, 1568].forEach((f, i) => tone(f, .35, i * .08)); } catch (e) {} }
+
+/* stage sizing + loop */
+function resize() { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); }
+new ResizeObserver(resize).observe(cv);
+function drawCat(t) { const sc = SC[S.sc], l = sc.lines[S.li], pose = (l && l[1]) || "front", im = IMG[pose] || IMG.front; if (!im) return; const h = 240 * (pose === "wave" ? 1.1 : 1), w = h * im.width / im.height, talk = S.playing && !S.quiz && !reduce ? Math.abs(Math.sin(t * 9)) * .03 : 0, bob = reduce ? 0 : Math.sin(t * 2.2) * 6, hop = pose === "jump" && !reduce ? Math.abs(Math.sin(t * 6)) * 24 : 0; g.save(); g.fillStyle = "rgba(59,42,30,.2)"; g.beginPath(); g.ellipse(150, 700, w * .32, 14, 0, 0, 7); g.fill(); g.translate(150, 700 - hop + bob); g.scale(1 + talk, 1 - talk); g.drawImage(im, -w * .45, -h, w, h); g.restore(); }
+function frame(now) { const dt = Math.min(.05, (now - lastNow) / 1000 || 0); lastNow = now; if (S.playing && !S.quiz) { sceneT += dt; lineT += dt; const l = SC[S.sc].lines[S.li]; if (l) { const need = lineDur(l[0]); const ok = S.voice && tts ? (S.speechDone || (!S.waitSpeech && lineT > need)) && lineT > 1 : lineT > need; if (ok) nextLine(); } }
+  const sx = cv.width / W, sy = cv.height / H; g.setTransform(sx, 0, 0, sy, 0, 0); g.clearRect(0, 0, W, H); g.lineJoin = "round"; g.lineCap = "round";
+  try { const sc = SC[S.sc]; sc.draw(sceneT, S.li, lineT); if (sc.era) { dial(sc.era, sceneT); tunnel(sceneT); } drawCat(now / 1000); } catch (e) { console.error(e); }
+  requestAnimationFrame(frame); }
+const loadImgs = Promise.all(Object.entries(CAT).map(([k, src]) => new Promise(res => { const im = new Image(); im.onload = () => { IMG[k] = im; res(); }; im.onerror = res; im.src = src; })));
+window.__lesson = { S, SC, goScene, setT: (a, b) => { sceneT = a; lineT = b; } };
+Promise.all([loadImgs, document.fonts ? document.fonts.load("30px Huninn").catch(() => {}) : 0]).then(() => { resize(); setLine(); capEl.innerHTML = ""; updateUI(); requestAnimationFrame(frame); });
+(async () => { try { tts = window.claude && window.claude.use ? await window.claude.use("tts") : null; } catch (e) { tts = null; } if (tts) { $("voice").hidden = false; updateUI(); } })();
+}
+</script>
