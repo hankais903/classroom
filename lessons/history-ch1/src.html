@@ -1,5 +1,5 @@
 <title>考古喵時光機</title>
-<meta name="claude:search" content="七年級歷史第一章「史前文化與臺灣原住民」的動畫課程影片。一隻灰白虎斑貓「考古喵」坐時光機，帶學生從舊石器、新石器到金屬器時代，認識長濱、大坌坑、卑南、圓山、十三行文化，再到南島語族和臺灣原住民族。有字幕、可選語音旁白、中途小測驗和考古徽章，像兒童卡通節目。">
+<meta name="claude:search" content="七年級歷史第一章「史前文化與臺灣原住民」的動畫課程影片。一隻灰白虎斑貓「考古喵」坐時光機，帶學生從舊石器、新石器到金屬器時代，認識長濱、大坌坑、卑南、圓山、十三行文化，再到南島語族和臺灣原住民族。有字幕、可選臺灣國語語音旁白、中途小測驗和考古徽章，像兒童卡通節目。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,7 +74,7 @@ h1{margin:0;font-weight:400;font-size:clamp(26px,4vw,40px);line-height:1.1;lette
     <button class="btn" id="voice" hidden>🔈 語音旁白</button>
   </div>
   <ol class="chaps" id="chaps"></ol>
-  <p class="note">遺址位置是示意圖。長濱、大坌坑、卑南、圓山、十三行等內容依國中歷史課本整理；各版本用詞可能略有不同，以課本為準。</p>
+  <p class="note">遺址位置是示意圖。長濱、大坌坑、卑南、圓山、十三行等內容依國中歷史課本整理；各版本用詞可能略有不同，以課本為準。語音旁白使用這台裝置內建的「中文（臺灣）」語音；裝置沒有這種語音時，只顯示字幕。</p>
 </div>
 
 <script>
@@ -250,13 +250,18 @@ const SC = [
 
 /* ---------- player ---------- */
 const S = { sc: 0, li: 0, t0: 0, lt0: 0, playing: false, quiz: false, badges: new Set(), done: new Set(), voice: false, waitSpeech: false };
+// narration: only a Taiwan-Mandarin (zh-TW) voice installed on this device; if there is none, captions only
+const NARR = { voice: null, synth: window.speechSynthesis || null,
+  find() { if (!this.synth) return null; const vs = this.synth.getVoices(); this.voice = vs.find(v => /^zh[-_]TW/i.test(v.lang)) || vs.find(v => /台灣|臺灣|Taiwan/i.test(v.name)) || null; return this.voice; },
+  speak(text, done) { if (!this.voice) return done(); this.synth.cancel(); const u = new SpeechSynthesisUtterance(text.replace(/[「」]/g, "")); try { u.voice = this.voice; } catch (e) {} u.lang = "zh-TW"; u.rate = 1; u.onend = done; u.onerror = done; this.synth.speak(u); },
+  stop() { try { this.synth && this.synth.cancel(); } catch (e) {} } };
 let tts = null, lastNow = 0, sceneT = 0, lineT = 0;
 const BADGE_SCENES = SC.map((s, i) => i).filter(i => SC[i].badge || i === 2 || i === 7);
 const lineDur = s => Math.max(3.4, s.replace(/[「」，。：；！？、 ]/g, "").length / 4.2 + 1.1);
 const capEl = $("cap");
 function mark(s) { return s.replace(/「(.+?)」/g, "「<b>$1</b>」"); }
-function setLine() { const sc = SC[S.sc], l = sc.lines[S.li]; capEl.innerHTML = l ? mark(l[0]) : ""; lineT = 0; S.waitSpeech = false; if (l && S.voice && tts && S.playing) { S.waitSpeech = true; tts.speak(l[0], { language: "zh-TW" }).then(() => { if (S.playing && SC[S.sc].lines[S.li] === l) { S.waitSpeech = false; S.speechDone = true; } }).catch(() => { S.waitSpeech = false; S.speechDone = true; }); S.speechDone = false; } updateUI(); }
-function goScene(i, fromStart = true) { S.sc = Math.max(0, Math.min(SC.length - 1, i)); S.li = 0; sceneT = 0; hideQuiz(); setLine(); if (tts) try { tts.stop(); } catch (e) {} if (S.voice && tts && S.playing) setLine(); }
+function setLine() { const sc = SC[S.sc], l = sc.lines[S.li]; capEl.innerHTML = l ? mark(l[0]) : ""; lineT = 0; S.waitSpeech = false; if (l && S.voice && tts && S.playing) { S.waitSpeech = true; S.speechDone = false; NARR.speak(l[0], () => { if (SC[S.sc].lines[S.li] === l) { S.waitSpeech = false; S.speechDone = true; } }); } updateUI(); }
+function goScene(i, fromStart = true) { S.sc = Math.max(0, Math.min(SC.length - 1, i)); S.li = 0; sceneT = 0; hideQuiz(); setLine(); NARR.stop(); if (S.voice && tts && S.playing) setLine(); }
 function award(i) { if (BADGE_SCENES.includes(i) && !S.badges.has(i)) { S.badges.add(i); sfx("badge"); } S.done.add(i); updateUI(); }
 function nextLine() { const sc = SC[S.sc]; if (S.li < sc.lines.length - 1) { S.li++; setLine(); return; } if (sc.quiz && !S.quizDone?.has(S.sc)) return showQuiz(sc.quiz); award(S.sc); if (S.sc < SC.length - 1) goScene(S.sc + 1); else { S.playing = false; updateUI(); } }
 function showQuiz(q) { S.quiz = true; const el = $("quiz"); el.hidden = false; el.innerHTML = `<h2>小測驗：${q.q}</h2><div class="opts">${q.o.map((o, i) => `<button class="opt" data-i="${i}">${"ABC"[i]}. ${o}</button>`).join("")}</div><p class="why" id="why" hidden></p>`; el.querySelectorAll(".opt").forEach(b => b.onclick = () => { const i = +b.dataset.i, ok = i === q.a; if (ok) { el.querySelectorAll(".opt").forEach(x => x.disabled = true); b.classList.add("right"); const w = $("why"); w.hidden = false; w.textContent = "答對了！" + q.why; sfx("ding"); const go = document.createElement("button"); go.className = "go"; go.textContent = "繼續看 ▶"; go.onclick = () => { S.quizDone = S.quizDone || new Set(); S.quizDone.add(S.sc); hideQuiz(); nextLine(); }; el.append(go); go.focus(); } else { b.classList.add("wrong"); b.disabled = true; sfx("buzz"); const w = $("why"); w.hidden = false; w.textContent = "再想想看，再選一次！"; } }); el.querySelector(".opt").focus(); }
@@ -267,10 +272,10 @@ chapsEl.querySelectorAll(".chap").forEach(b => b.onclick = () => { start(); goSc
 function updateUI() { $("bc").textContent = `${S.badges.size} / ${BADGE_SCENES.length}`; $("play").textContent = S.playing ? "⏸ 暫停" : "▶ 播放"; const total = SC.reduce((a, s) => a + s.lines.length, 0), before = SC.slice(0, S.sc).reduce((a, s) => a + s.lines.length, 0); $("pg").style.width = `${(before + S.li + 1) / total * 100}%`; chapsEl.querySelectorAll(".chap").forEach((b, i) => { b.classList.toggle("now", i === S.sc); b.classList.toggle("done", S.done.has(i)); }); $("voice").classList.toggle("on", S.voice); $("voice").textContent = S.voice ? "🔊 語音旁白：開" : "🔈 語音旁白：關"; }
 function start() { $("big").hidden = true; if (!S.playing) { S.playing = true; setLine(); } updateUI(); }
 $("start").onclick = () => { start(); };
-$("play").onclick = () => { if (!$("big").hidden) return start(); S.playing = !S.playing; if (!S.playing && tts) try { tts.stop(); } catch (e) {} if (S.playing) setLine(); updateUI(); };
+$("play").onclick = () => { if (!$("big").hidden) return start(); S.playing = !S.playing; if (!S.playing) NARR.stop(); if (S.playing) setLine(); updateUI(); };
 $("prev").onclick = () => { start(); goScene(S.sc - 1); };
 $("next").onclick = () => { start(); if (S.quiz) return; award(S.sc); goScene(S.sc + 1); };
-$("voice").onclick = () => { S.voice = !S.voice; if (!S.voice && tts) try { tts.stop(); } catch (e) {} else if (S.playing) setLine(); updateUI(); };
+$("voice").onclick = () => { S.voice = !S.voice; if (!S.voice) NARR.stop(); else if (S.playing) setLine(); updateUI(); };
 addEventListener("keydown", e => { if (e.target.closest && e.target.closest("button")) return; if (e.key === " ") { e.preventDefault(); $("play").click(); } if (e.key === "ArrowRight") $("next").click(); if (e.key === "ArrowLeft") $("prev").click(); });
 
 /* sound: tiny synth blips */
@@ -287,6 +292,7 @@ function frame(now) { const dt = Math.min(.05, (now - lastNow) / 1000 || 0); las
 const loadImgs = Promise.all(Object.entries(CAT).map(([k, src]) => new Promise(res => { const im = new Image(); im.onload = () => { IMG[k] = im; res(); }; im.onerror = res; im.src = src; })));
 window.__lesson = { S, SC, goScene, setT: (a, b) => { sceneT = a; lineT = b; } };
 Promise.all([loadImgs, document.fonts ? document.fonts.load("30px Huninn").catch(() => {}) : 0]).then(() => { resize(); setLine(); capEl.innerHTML = ""; updateUI(); requestAnimationFrame(frame); });
-(async () => { try { tts = window.claude && window.claude.use ? await window.claude.use("tts") : null; } catch (e) { tts = null; } if (tts) { $("voice").hidden = false; updateUI(); } })();
+function initVoice() { if (NARR.find()) { tts = NARR; $("voice").hidden = false; updateUI(); } }
+if (NARR.synth) { initVoice(); NARR.synth.addEventListener?.("voiceschanged", initVoice); }
 }
 </script>
